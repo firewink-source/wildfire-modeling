@@ -2363,12 +2363,12 @@ function pathHTML() {
   if (!course.lessons) return '';
   const s = S();
   const mis = (course.sims || []).filter(x => x.kind === 'mission'), sc = (course.sims || []).filter(x => x.kind !== 'mission');
-  return `${mis.length ? `<h2>Start in the field</h2><p class="mut" style="margin-top:0">Pick a scenario on the map of California. The red and purple areas show the red flag warnings in force on each scenario's day. Each scenario opens with live radio traffic, then you drop a pin, follow the pop-ups, set the weather and run the model.</p>
+  const out = `<!--fs-->${mis.length ? `<h2>Start in the field</h2><p class="mut" style="margin-top:0">Pick a scenario on the map of California. The red and purple areas show the red flag warnings in force on each scenario's day. Each scenario opens with live radio traffic, then you drop a pin, follow the pop-ups, set the weather and run the model.</p>
     ${caMapHTML(mis)}
     <div class="fl-sims">${mis.map(x => { const b = s.sim[x.id]; return `<button class="fl-sim fl-missc" data-sim="${esc(x.id)}"><span class="row" style="gap:6px"><span class="tag">${x.land ? esc(LANDS[x.land].name) : 'Guided mission'}</span><span class="tag fl-lvl">${esc(x.level || '')}</span></span><b>${esc(x.title)}</b><span class="mut">${esc(x.teaser || '')}</span><span class="fl-best">${b ? (b.best < 100 || x.scored ? `Best ${b.best}%` : 'Completed') : 'Not started'}</span></button>`; }).join('')}
     <button class="fl-sim fl-lab" data-sim="__lab"><span class="row"><span class="tag">Free play</span></span><b>Fire lab</b><span class="mut">Drop a pin, set the weather (sustained or gusts), draw fuel polygons and barrier lines, and run 3 hours with NWCG classes every 30 minutes.</span></button>
     <button class="fl-sim fl-lab" data-sim="__labpal"><span class="row"><span class="tag">Free play</span><span class="tag fl-realt">Real landscape</span></span><b>Fire lab: Santa Monica Mountains</b><span class="mut">Real imagery, elevation and LANDFIRE fuels from Topanga to Pacific Palisades, with two weather stations to compare.</span></button></div>` : ''}
-  ${course.lessons.some(l => l.id === 'f2') ? `<h2>California's winds: crash course</h2><p class="mut" style="margin-top:0">Each color is a different foehn wind, plus the Konocti wind at Clear Lake for contrast. Tap an area to start its lesson, or work through the wind lessons in order below.</p>${foehnMapHTML()}` : ''}
+<!--/fs-->${course.lessons.some(l => l.id === 'f2') ? `<h2>California's winds: crash course</h2><p class="mut" style="margin-top:0">Each color is a different foehn wind, plus the Konocti wind at Clear Lake for contrast. Tap an area to start its lesson, or work through the wind lessons in order below.</p>${foehnMapHTML()}` : ''}
   <h2>Learning path</h2><p class="mut" style="margin-top:0">Work through the lessons in order. Each one has hands-on tools and ends with a short quiz (pass mark 70%).</p>
   <div class="fl-path">${course.lessons.map((l, n) => { const d = s.lessons[l.id], q = s.quiz['L-' + l.id];
     return `${l.unit ? `<div class="fl-unit"><b>${esc(l.unit)}</b>${l.unitSub ? `<span class="mut">${esc(l.unitSub)}</span>` : ''}</div>` : ''}<button class="fl-step ${d && d.done ? 'done' : ''}" data-lesson="${esc(l.id)}"><span class="fl-num">${d && d.done ? '✓' : n + 1}</span><span class="fl-st"><b>${esc(l.title)}</b><span class="mut">${esc(l.summary || '')}</span></span><span class="fl-meta">${l.minutes ? l.minutes + ' min' : ''}${q ? `<br>quiz best ${q.best}%` : ''}</span></button>`; }).join('')}</div>
@@ -2378,6 +2378,7 @@ function pathHTML() {
   ${course.exams ? `<h2>Final exam</h2><p class="mut" style="margin-top:0">Three fixed versions with different questions, or a new random version drawn from the whole question bank. Answers are hidden until you submit. Pass mark 80%.</p>
     <div class="row">${course.exams.map(x => { const r = s.quiz['X-' + x.id]; return `<button data-exam="${esc(x.id)}">${esc(x.title)}${r ? ` · best ${r.best}%` : ''}</button>`; }).join('')}<button class="p" data-exam="random">New random version${s.quiz['X-random'] ? ` · best ${s.quiz['X-random'].best}%` : ''}</button></div>` : ''}
   <h2>Practice bank</h2>`;
+  return window.FL_SITE ? out.replace(/<!--fs-->[\s\S]*?<!--\/fs-->/, `<h2>Scenarios</h2><p class="mut" style="margin-top:0">Every scenario runs on the map: real imagery, terrain and fuels, with the radio, notifications and tools on the same map you navigate with.</p><div class="row" style="gap:10px;margin-bottom:20px"><a class="wm-btn" href="#map">Open the map</a><button class="wm-link" data-sim="__labpal">Free play on the map</button></div>`) : out;
 }
 function wirePath() {
   wireCa((course.sims || []).filter(x => x.kind === 'mission'));
@@ -3829,11 +3830,13 @@ function drawRouteMap() {
   const nlist = document.querySelector('.wm-nlist'), bell = document.querySelector('[data-wbell]');
   bell.onclick = () => { nlist.hidden = !nlist.hidden; bell.setAttribute('aria-expanded', !nlist.hidden); const c = document.querySelector('[data-wbc]'); c.hidden = true; };
   document.querySelector('[data-wnx]').onclick = () => { nlist.hidden = true; }; 
-  const B = WM_BASE = baseLayers(); setBase(WM_BASE_ON, m); wireMapCtl(document.querySelector('.wm-mbar'), document.querySelector('.wm-map'), m); window.L.control.scale({ position: 'bottomleft' }).addTo(m); if (WM_PENDING) { const p0 = WM_PENDING; WM_PENDING = null; setTimeout(() => startMission(p0), 0); }
+  const B = WM_BASE = baseLayers(); setBase(WM_BASE_ON, m); wireMapCtl(document.querySelector('.wm-mbar'), document.querySelector('.wm-map'), m); window.L.control.scale({ position: 'bottomleft' }).addTo(m);
   const mk = ROUTE.map((r, i) => window.L.marker(stopLL(r), { icon: pinIcon(i, stopDone(i) ? 'done' : stopOpen(i) ? 'open' : 'lock'), title: simOf(r.id).title, keyboard: true }).addTo(m).on('click', () => select(i, true)));
   const q0 = +(location.search.match(/[?&]stop=(\d+)/) || [])[1]; const n = q0 >= 1 && q0 <= ROUTE.length ? q0 - 1 : nextStop(); if (WM_LAST) m.setView(WM_LAST.c, WM_LAST.z); else m.fitBounds(window.L.latLngBounds(ROUTE.map(stopLL)).pad(0.1));
   const just = SS().lastDone !== doneCount(); SS().lastDone = doneCount(); save();
-  setTimeout(() => select(n, true, just && doneCount() > 0), WM_LAST && !just ? 0 : 450);
+  const pend = WM_PENDING; WM_PENDING = null;
+  if (pend) { const k = ROUTE.findIndex(r => r.id === pend); select(k >= 0 ? k : n, false); startMission(pend); }
+  else setTimeout(() => select(n, true, just && doneCount() > 0), WM_LAST && !just ? 0 : 450);
   const offered = new Set();
   function select(i, fly, unlocked) { if (unlocked) notify('Route', 'New stop unlocked: ' + simOf(ROUTE[i].id).title, '', null); const r = ROUTE[i], M = simOf(r.id), d = stopDone(i), o = stopOpen(i), b = SS().sim[r.id];
     if (fly) m.flyTo(stopLL(r), isReal(M) ? 11 : 10, { duration: 1.2 });
