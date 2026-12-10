@@ -1,0 +1,127 @@
+# Wildfire Modeling: From First Report to Forecast
+
+**A research course on wildfire behavior modeling and fire weather, taught the way an analyst works: from the first report of smoke to a spread forecast.**
+
+© 2026 Chase Wink. All rights reserved.
+**Research purposes only. Not for operational use.** See [LICENSE.md](LICENSE.md).
+
+---
+
+## What this is
+
+An interactive, browser-based course that combines:
+
+- **Lessons** on fire behavior modeling, fire weather and California's wind regimes;
+- **Real-fire scenarios** rebuilt on real terrain, fuels, imagery and public incident information;
+- **Practice scenarios** on fictional landscapes, with the same tools and data types as the real ones;
+- **A fire growth simulator** (FARSITE-style elliptical spread with crown fire and spotting) that runs in the browser;
+- **Knowledge checks and exams** with explanations.
+
+It is written for people learning to analyze fire behavior: reading the first report, locating a new start, choosing weather inputs, running and calibrating a model, and briefing its limitations.
+
+## Course contents
+
+### Part 1: Fire modeling
+1. How fire models think
+2. Choosing the right model
+3. Fuels, moisture and wind
+4. Landscapes and terrain
+5. Locating a new start from camera smoke
+6. Running FARSITE-style growth
+7. Crown fire and spotting
+8. Calibration: making the model spread faster, within reason
+9. Limitations and how to brief them
+10. Alignment: what lines up, and why it matters
+
+### Part 2: Wind
+11. Foehn winds: how a high and a low make a downslope wind
+12. California's foehn winds: which wind, where (interactive county map)
+13. Santa Ana winds: how they shift, and where they line up
+14. Sundowner winds: Santa Barbara's evening downslope wind
+15. Diablo and North winds: the Bay Area, Wine Country and the Sacramento Valley
+16. Mono winds: the central Sierra's east wind
+17. The Konocti wind, part 1: Clear Lake's daily cycle
+18. The Konocti wind, part 2: what it does to a fire
+19. Case study: the Glenhaven Fire, 4 October 2024
+
+### Part 3: Moisture and the night
+20. Tropical storm remnants and fire (including Rachel's remnants and the Bike Fire, 11 October 2026)
+21. Nights that do not recover: nocturnal drying
+
+### Real-fire scenarios
+| Scenario | Date | Focus |
+|---|---|---|
+| Park Fire: the first three hours | 24 Jul 2024 | Camera triangulation, station choice, early growth |
+| Highland Fire: a Santa Ana with no red flag | 30 Oct 2023 | Offshore wind without a warning |
+| Glenhaven Fire: the Konocti wind | 4 Oct 2024 | Local wind, cameras across a lake, gust calibration |
+| Palisades Fire: in alignment | 7 Jan 2025 | Wind, slope and canyon alignment |
+
+### Practice scenarios (fictional)
+Pin it, forecast it, run it · Crown fire below Pine Flat · PDS red flag: Sulphur Canyon · Alignment in the North Fork · The night that would not lie down (nocturnal drying) · Diablo winds after dark · Sundowner at dusk
+
+### Map exercises
+Smoke north of Owl Ridge · Cameras looking at each other · Two smokes in a Santa Ana · Santa Ana chaparral run · Grass in the Sage Fire scar · Crown run toward Pine Flat · The wind shift came early
+
+### Assessments
+80 knowledge-check questions and three 16-question exams, each with explanations.
+
+## Tools inside the course
+
+- **Fire map and simulator:** pin an ignition, set weather and fuel moisture, run growth, read arrival-time bands, crown fire and spotting.
+- **Weather panel:** wind speed and direction, gusts, temperature, humidity, dead and live fuel moisture, gridded winds.
+- **Weather stations:** tap a station to load its reading; some include an hourly record.
+- **Cameras:** real ALERTCalifornia frames (real fires) or rendered views (practice), with bearings and viewsheds for triangulation.
+- **Forecast products:** NWS, SPC and Predictive Services products issued for each fire.
+- **Incident feed and radio:** timed alerts from Watch Duty (real fires) and radio traffic.
+- **Layers:** satellite imagery, topographic and line layers, fuels, red flag areas, real mapped perimeters.
+- **Interactive explainers:** pressure-pattern wind animation, foehn wind map, Santa Ana alignment, tropical remnant passage, Rachel at the Bike Fire, and "Read the night" station-trace exercise.
+
+## Real and fictional content
+
+- **Real-fire scenarios** use real terrain, fuels and imagery, and public incident information. Where something is estimated or reconstructed (for example, simulated radio voices or inferred winds), the course says so.
+- **Practice scenarios** are fictional. Their stations, forecasts, alerts and radio traffic are invented for training and labelled "fictional".
+- **Simulations are simplified models.** They are teaching tools, not operational predictions.
+
+## Data sources and credits
+
+| Source | Used for | Terms |
+|---|---|---|
+| National Weather Service, Storm Prediction Center, NOAA, Predictive Services | Forecasts, warnings, discussions, graphics, station observations | Public domain (U.S. government) |
+| U.S. Geological Survey (The National Map, elevation) | Imagery, topographic maps, terrain | Public domain |
+| LANDFIRE | Surface fuels, canopy base height and bulk density | Public domain |
+| U.S. Census Bureau | Places, roads, population and housing | Public domain |
+| ALERTCalifornia, UC San Diego | Camera imagery, with sponsor credits (PG&E, SDG&E, LADWP and others) | CC BY-NC-ND 4.0 |
+| Watch Duty | Incident reports and alerts in real-fire scenarios, linked to each incident | Referenced with attribution |
+| PulsePoint, IRWIN, NGFS | Public incident and detection information | Public sources, cited where used |
+| NWCG | Fire behavior and fire weather references | Cited where used |
+| Published research and other references | Lesson background | Cited in each lesson's sources |
+
+Contributions by Chase Wink: course design, scenario design, local knowledge, and supplied forecast graphics.
+
+## Using the site
+
+- Works in current desktop and mobile browsers (Chrome, Edge, Safari, Firefox). A desktop or tablet gives the best map experience.
+- Progress is saved in your own browser on your device. Clearing site data resets it.
+- Radio traffic is spoken by your browser where it supports speech; a transcript is always shown.
+
+## Technical notes
+
+- A static website: `index.html` plus image tiles in `tiles/`. No server code and no build step on the host.
+- Hosted with GitHub Pages. `.nojekyll` tells Pages to serve the files as they are.
+- To view a copy you are permitted to use, open `index.html` through any static web server (opening the file directly may block the map tiles).
+
+## License
+
+This course is **not open source**. All rights are reserved by Chase Wink. Viewing on the official website is permitted for personal, non-commercial research. Copying, reproducing, redistributing, adapting, teaching from or otherwise using the course, its code or its content requires the author's **prior express written consent**. Third-party materials remain under their own terms. The full terms are in [LICENSE.md](LICENSE.md).
+
+## Disclaimer
+
+This course is not an operational fire behavior analysis, forecast or warning service. Do not use it for incident, evacuation or public safety decisions. For real incidents, follow your agency's procedures and official sources, including the National Weather Service and the responsible fire and emergency management agencies.
+
+## Contact
+
+For permissions and questions, contact Chase Wink through the owner profile of this repository.
+
+## Version
+
+1.0, December 2026.
