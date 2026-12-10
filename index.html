@@ -3442,10 +3442,10 @@ function missionView(host, M) {
   const showChip = () => { $('[data-wxchip]').innerHTML = `${ICON.wx}<span>${wxSummary()}</span>`; };
   // ----- pop-ups -----
   function place(at) {
+    if (pop.dataset.moved && wrap.clientWidth >= 620) return;
     pop.classList.remove('dock', 'arrow'); pop.style.left = pop.style.top = '';
     const W = wrap.clientWidth, H = wrap.querySelector('canvas').clientHeight;
     if (W < 620) { pop.classList.add('dock'); return; }
-    if (pop.dataset.moved) return;
     let x = W - pop.offsetWidth - 12, y = 52;
     if (at && at.startsWith('tool:') && $(`[data-t="${at.slice(5)}"]`)) { const bt = $(`[data-t="${at.slice(5)}"]`), r = bt.getBoundingClientRect(), wr = wrap.getBoundingClientRect(); x = r.right - wr.left + 14; y = r.top - wr.top - 6; pop.classList.add('arrow'); }
     else if (at === 'wxpanel') { x = 86; y = 12; }
@@ -3457,7 +3457,12 @@ function missionView(host, M) {
     pop.hidden = false; reo.hidden = true; pop.innerHTML = `<button class="fl-rx fl-popx" aria-label="Close">✕</button><div class="fl-pb">${html}</div><div class="row fl-pnav" style="margin-top:8px">${nav}${btn || ''}</div>`;
     pop.querySelector('.fl-popx').onclick = () => { pop.hidden = true; reo.hidden = !(steps.length && cur < steps.length); };
     const pv = pop.querySelector('[data-prev]'); if (pv) pv.onclick = () => { cur = Math.max(0, cur - 1); showStep(); };
-    const sk = pop.querySelector('[data-skip]'); if (sk) sk.onclick = () => { cur++; showStep(); };
+    const sk = pop.querySelector('[data-skip]'); if (sk) sk.onclick = () => { const st = steps[cur] || {};
+      // skipping still leaves the scenario in the state later steps expect: pin dropped, values entered, model run
+      if (st.expect) { Object.entries(st.expect).forEach(([k, v]) => { if (k === 'windMode') P.windMode = v; else if (k === 'grid') P.grid = v; else { if (/^p1\./.test(k) && !P.periods[1]) P.periods[1] = Object.assign({}, P.periods[0]); setK(P, k, v); } }); }
+      if (st.wait === 'pin' && st.near && !pin) { pin = [st.near[0], st.near[1]]; P.ign = [pin]; mv.st.ign = pin; pinAuto = false; mv.draw(); }
+      if (st.wait === 'run' && pin) { run(); return; }
+      cur++; showStep(); };
     math(pop); place(at);
   }
   const pinInfo = () => { if (!pin) return ''; const i = cellOf(pin[0], pin[1]), ci = cellInfo(i), fk = fuelAt(i), f = FUELS[fk];
