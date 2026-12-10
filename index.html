@@ -3261,9 +3261,9 @@ function sizeUp(sim, o, at) {
 }
 const FL_DRAG = el => { if (!el || el.dataset.drag) return; el.dataset.drag = 1; el.addEventListener('pointerdown', e => {
       if (e.button !== 0 || e.target.closest('button,input,select,textarea,a,label,img,canvas,.opt,[data-k]') || el.classList.contains('dock')) return;
-      const par = el.offsetParent || el.parentNode, pr = par.getBoundingClientRect(), r = el.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      const cs = getComputedStyle(el), sx = el.offsetLeft - (cs.position === 'relative' ? (parseFloat(el.style.left) ? 0 : 0) : 0), rel = cs.position === 'relative', x0 = rel ? (parseFloat(el.style.left) || 0) : el.offsetLeft, y0 = rel ? (parseFloat(el.style.top) || 0) : el.offsetTop, px = e.clientX, py = e.clientY;
       e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('fl-dragging');
-      const mvf = ev => { const x = Math.max(0, Math.min(pr.width - 40, ev.clientX - pr.left - dx)), y = Math.max(0, Math.min(pr.height - 30, ev.clientY - pr.top - dy));
+      const mvf = ev => { const x = x0 + ev.clientX - px, y = y0 + ev.clientY - py;
         el.style.setProperty('left', x + 'px', 'important'); el.style.setProperty('top', y + 'px', 'important'); el.style.setProperty('right', 'auto', 'important'); el.style.setProperty('bottom', 'auto', 'important'); el.style.setProperty('transform', 'none', 'important'); el.dataset.moved = 1; el.classList.remove('arrow'); };
       const up = () => { el.classList.remove('fl-dragging'); el.removeEventListener('pointermove', mvf); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
       el.addEventListener('pointermove', mvf); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }); };
@@ -3877,8 +3877,9 @@ function drawRouteMap() {
     const li = document.createElement('li'); li.innerHTML = `<p class="wm-kicker">${esc(kind)} · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p><b>${esc(title)}</b>${text ? `<p>${esc(text)}</p>` : ''}${act ? `<button class="wm-link" data-a>${esc(act[0])}</button>` : ''}`;
     if (act) li.querySelector('[data-a]').onclick = act[1]; nlist.querySelector('ol').prepend(li); }
   function offer(ll) { ll.forEach(l => { if (!offered.has(l.id)) { offered.add(l.id); notify('Lesson available', l.title, l.minutes ? l.minutes + ' min' : '', ['Read it now', () => openLesson(l.id)]); } }); const box = document.querySelector('.wm-offers'); if (!box) return;
-    box.innerHTML = ll.slice(0, 2).map(l => `<div class="wm-offer"><p class="wm-kicker">Lesson for this stop${l.minutes ? ' · ' + l.minutes + ' min' : ''}</p><b>${esc(l.title)}</b><p>${esc((l.summary || '').slice(0, 150))}${(l.summary || '').length > 150 ? '…' : ''}</p><div class="row"><button class="wm-btn sm" data-ol="${esc(l.id)}">Read it now</button><button class="wm-link" data-sk="${esc(l.id)}">Skip for now</button></div></div>`).join('');
+    box.innerHTML = ll.slice(0, 2).map(l => `<div class="wm-offer"><button class="fl-rx" data-ox aria-label="Close">✕</button><p class="wm-kicker">Lesson for this stop${l.minutes ? ' · ' + l.minutes + ' min' : ''}</p><b>${esc(l.title)}</b><p>${esc((l.summary || '').slice(0, 150))}${(l.summary || '').length > 150 ? '…' : ''}</p><div class="row"><button class="wm-btn sm" data-ol="${esc(l.id)}">Read it now</button><button class="wm-link" data-sk="${esc(l.id)}">Skip for now</button></div></div>`).join('');
     box.querySelectorAll('[data-ol]').forEach(b => b.onclick = () => openLesson(b.dataset.ol));
+    box.querySelectorAll('.wm-offer').forEach(c => { c.style.position = 'relative'; FL.drag(c); c.querySelector('[data-ox]').onclick = () => c.remove(); });
     box.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => { SS().skip[b.dataset.sk] = Date.now(); save(); b.closest('.wm-offer').remove(); }); }
 }
 // a scenario runs inside the operational map: the fire layer, tools and feeds sit over the GIS map
