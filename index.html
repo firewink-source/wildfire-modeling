@@ -3762,7 +3762,7 @@ function drawRouteMap() {
   document.querySelector('[data-wnx]').onclick = () => { nlist.hidden = true; }; window.L.control.zoom({ position: 'topleft' }).addTo(m);
   const B = baseLayers(); B.Hybrid.addTo(m); window.L.control.layers(B, null, { position: 'topleft', collapsed: true }).addTo(m); window.L.control.scale({ position: 'bottomleft' }).addTo(m);
   const mk = ROUTE.map((r, i) => window.L.marker(stopLL(r), { icon: pinIcon(i, stopDone(i) ? 'done' : stopOpen(i) ? 'open' : 'lock'), title: simOf(r.id).title, keyboard: true }).addTo(m).on('click', () => select(i, true)));
-  const n = nextStop(); if (WM_LAST) m.setView(WM_LAST.c, WM_LAST.z); else m.fitBounds(window.L.latLngBounds(ROUTE.map(stopLL)).pad(0.1));
+  const q0 = +(location.search.match(/[?&]stop=(\d+)/) || [])[1]; const n = q0 >= 1 && q0 <= ROUTE.length ? q0 - 1 : nextStop(); if (WM_LAST) m.setView(WM_LAST.c, WM_LAST.z); else m.fitBounds(window.L.latLngBounds(ROUTE.map(stopLL)).pad(0.1));
   const just = SS().lastDone !== doneCount(); SS().lastDone = doneCount(); save();
   setTimeout(() => select(n, true, just && doneCount() > 0), WM_LAST && !just ? 0 : 450);
   const offered = new Set();
