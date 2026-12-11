@@ -3565,7 +3565,7 @@ function missionView(host, M) {
     while (rq.length) { const m = rq.shift(); led.classList.add('on'); rstat.textContent = `${m.who} transmitting…`; const li = addLine(m); li.classList.add('live');
       const sp = speech(), voiceOn = $('[data-voice]') && $('[data-voice]').checked && sp;
       const clip = $('[data-voice]') && $('[data-voice]').checked && RADIO_AUDIO[m.text];
-      if (clip) { await new Promise(res => { try { const au = new Audio(clip); window.FL_RADIO = au; au.playbackRate = rq.length > 2 ? 1.3 : 1; let done = false; const fin = () => { if (!done) { done = true; window.FL_RADIO = null; res(); } }; au.onended = fin; au.onerror = fin; setTimeout(fin, 3000 + m.text.length * 110); const pr = au.play(); if (pr && pr.catch) pr.catch(fin); } catch (e) { res(); } }); }
+      if (clip) { await new Promise(res => { try { const au = new Audio(clip); window.FL_RADIO = au; au.playbackRate = rq.length > 2 ? 1.3 : 1; let done = false; const fin = () => { if (!done) { done = true; window.FL_RADIO = null; res(); } }; au.onended = fin; au.onerror = fin; setTimeout(fin, 8000 + m.text.length * 170); const pr = au.play(); if (pr && pr.catch) pr.catch(fin); } catch (e) { res(); } }); }
       else if (voiceOn) { squelch(false); await new Promise(res => { try { const u = new SpeechSynthesisUtterance(spoken(m.text)), vs = sp.getVoices().filter(v => /^en/i.test(v.lang));
           if (vs.length) u.voice = vs[(m.voice || 0) % vs.length]; u.rate = (m.rate || 1.08) * (rq.length > 2 ? 1.3 : 1); u.pitch = m.pitch || 1; let done = false; const fin = () => { if (!done) { done = true; res(); } };
           u.onend = fin; u.onerror = fin; setTimeout(fin, 4000 + m.text.length * 90); sp.speak(u); } catch (e) { res(); } }); squelch(true); }
