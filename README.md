@@ -55,6 +55,7 @@ It is written for people learning to analyze fire behavior: reading the first re
 | Highland Fire: a Santa Ana with no red flag | 30 Oct 2023 | Offshore wind without a warning |
 | Glenhaven Fire: the Konocti wind | 4 Oct 2024 | Local wind, cameras across a lake, gust calibration |
 | Boyles Fire: when the fuel map says "town" | 8 Sep 2024 | One-camera fix, no red flag, fixing a fuel map that calls a neighborhood non-burnable |
+| Bike Fire: rain in the morning, a run in the afternoon | 11 Oct 2026 | The actual L A County radio; humidity in the 60s after showers; fine fuel moisture from the fuel stick, gusts as the model wind |
 | Palisades Fire: in alignment | 7 Jan 2025 | Wind, slope and canyon alignment |
 
 ### Practice scenarios (fictional)
@@ -73,7 +74,7 @@ Smoke north of Owl Ridge · Cameras looking at each other · Two smokes in a San
 - **Weather stations:** tap a station to load its reading; some include an hourly record.
 - **Cameras:** real ALERTCalifornia frames (real fires) or rendered views (practice), with bearings and viewsheds for triangulation.
 - **Forecast products:** NWS, SPC and Predictive Services products issued for each fire.
-- **Incident feed and radio:** timed alerts from Watch Duty (real fires) and radio traffic. Lines marked **REC** are actual fireground radio recordings (Palisades Fire, 7 Jan 2025; Camp Fire first report, 8 Nov 2018; Tubbs Fire initial dispatch, 8 Oct 2017), trimmed from public scanner recordings, with our own transcripts. Everything else is written in the format of those recordings and played as synthetic voices (Piper text-to-speech) mixed into sound taken from the Camp Fire recording: its real two-tone pages, key-up static, carrier noise, 110.9 Hz PL tone and squelch tail, with the voice EQ matched to the recorded transmissions.
+- **Incident feed and radio:** timed alerts from Watch Duty (real fires) and radio traffic. Lines marked **REC** are actual fireground radio recordings (Palisades Fire, 7 Jan 2025; Bike Fire, 11 Oct 2026; Camp Fire first report, 8 Nov 2018; Tubbs Fire initial dispatch, 8 Oct 2017), trimmed from public scanner recordings, with our own transcripts. Everything else is written in the format of those recordings and played as synthetic voices (Piper text-to-speech) mixed into sound taken from the Camp Fire recording: its real two-tone pages, key-up static, carrier noise, 110.9 Hz PL tone and squelch tail, with the voice EQ matched to the recorded transmissions.
 - **Layers:** satellite imagery, topographic and line layers, fuels, red flag areas, real mapped perimeters.
 - **Interactive explainers:** pressure-pattern wind animation, foehn wind map, Santa Ana alignment, tropical remnant passage, Rachel at the Bike Fire, and "Read the night" station-trace exercise.
 
