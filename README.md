@@ -54,6 +54,7 @@ It is written for people learning to analyze fire behavior: reading the first re
 | Park Fire: the first three hours | 24 Jul 2024 | Camera triangulation, station choice, early growth |
 | Highland Fire: a Santa Ana with no red flag | 30 Oct 2023 | Offshore wind without a warning |
 | Glenhaven Fire: the Konocti wind | 4 Oct 2024 | Local wind, cameras across a lake, gust calibration |
+| Boyles Fire: when the fuel map says "town" | 8 Sep 2024 | One-camera fix, no red flag, fixing a fuel map that calls a neighborhood non-burnable |
 | Palisades Fire: in alignment | 7 Jan 2025 | Wind, slope and canyon alignment |
 
 ### Practice scenarios (fictional)
@@ -93,6 +94,7 @@ Smoke north of Owl Ridge · Cameras looking at each other · Two smokes in a San
 | ALERTCalifornia, UC San Diego | Camera imagery, with sponsor credits (PG&E, SDG&E, LADWP and others) | CC BY-NC-ND 4.0 |
 | Watch Duty | Incident reports and alerts in real-fire scenarios, linked to each incident | Referenced with attribution |
 | PulsePoint, IRWIN, NGFS | Public incident and detection information | Public sources, cited where used |
+| NIFC (WFIGS, IRWIN incident records) | Fire perimeters and incident points of origin | Public domain (U.S. government) |
 | NWCG | Fire behavior and fire weather references | Cited where used |
 | Published research and other references | Lesson background | Cited in each lesson's sources |
 
