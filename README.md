@@ -57,6 +57,7 @@ It is written for people learning to analyze fire behavior: reading the first re
 | Boyles Fire: when the fuel map says "town" | 8 Sep 2024 | One-camera fix, no red flag, fixing a fuel map that calls a neighborhood non-burnable |
 | Bike Fire: rain in the morning, a run in the afternoon | 11 Oct 2026 | The actual L A County radio; humidity in the 60s after showers; fine fuel moisture from the fuel stick, gusts as the model wind |
 | Bain Fire: the river bottom, and the tankers that left | 19 May 2026 | The actual Perris ECC and fireground radio; arundo mapped as grass; air tankers diverted to a second fire and the no-divert |
+| Eaton | Real fire | 7 Jan 2025, Altadena. Santa Ana gusts to 85 mph ground the aircraft; ember cast; station wind direction vs the fire. Real LA County Fire Dispatch and V-3 radio. |
 | Palisades Fire: in alignment | 7 Jan 2025 | Wind, slope and canyon alignment |
 
 ### Practice scenarios (fictional)
