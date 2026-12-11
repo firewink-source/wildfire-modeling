@@ -73,7 +73,7 @@ Smoke north of Owl Ridge · Cameras looking at each other · Two smokes in a San
 - **Weather stations:** tap a station to load its reading; some include an hourly record.
 - **Cameras:** real ALERTCalifornia frames (real fires) or rendered views (practice), with bearings and viewsheds for triangulation.
 - **Forecast products:** NWS, SPC and Predictive Services products issued for each fire.
-- **Incident feed and radio:** timed alerts from Watch Duty (real fires) and radio traffic.
+- **Incident feed and radio:** timed alerts from Watch Duty (real fires) and radio traffic, played as synthetic voices (Piper text-to-speech) through a narrow-band radio filter with squelch and alert tones. Not original recordings.
 - **Layers:** satellite imagery, topographic and line layers, fuels, red flag areas, real mapped perimeters.
 - **Interactive explainers:** pressure-pattern wind animation, foehn wind map, Santa Ana alignment, tropical remnant passage, Rachel at the Bike Fire, and "Read the night" station-trace exercise.
 
