@@ -453,16 +453,20 @@ body.wm-mapmode{overflow:hidden}
 .wm-bpbody{flex:1;display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;min-height:0}
 .wm-bpsum{padding:14px 16px;border-right:1px solid var(--wm-line);overflow:auto;font-size:14px}.wm-bpsum ul{padding-left:18px;margin:6px 0}
 .wm-bcal{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto}
-.wm-bchead,.wm-bcall,.wm-bcbody{display:grid;grid-template-columns:52px repeat(var(--nd),minmax(96px,1fr))}
+.wm-bchead,.wm-bcall,.wm-bcbody{display:grid;grid-template-columns:52px repeat(var(--nd),minmax(150px,1fr))}
 .wm-bchead{position:sticky;top:0;background:#fff;z-index:3;border-bottom:1px solid var(--wm-line)}.wm-bchead div{padding:8px 6px;font-weight:600;font-size:13px;text-align:center}
 .wm-bchead .today{color:#c92a2a}
-.wm-bcall{border-bottom:2px solid var(--wm-line);background:var(--wm-alt)}.wm-bcall>div{padding:4px;display:flex;flex-direction:column;gap:3px;border-left:1px solid var(--wm-line);min-height:28px;max-height:150px;overflow:auto}
+.wm-bcall{border-bottom:2px solid var(--wm-line);background:var(--wm-alt)}.wm-bcall>div{padding:4px;display:flex;flex-direction:column;gap:4px;border-left:1px solid var(--wm-line);min-height:28px;max-height:250px;overflow:auto}
 .wm-bcl{font-size:11px;color:var(--wm-mut);border:0!important;align-items:flex-end;justify-content:center}
 .wm-bcscroll{flex:1;overflow:auto;min-height:320px;max-height:70vh}
 .wm-bcbody{position:relative}.wm-bchours{position:relative}.wm-bchours span{position:absolute;right:6px;font-size:11px;color:var(--wm-mut);transform:translateY(-50%)}
-.wm-bcday{position:relative;border-left:1px solid var(--wm-line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 43px,var(--wm-line) 43px,var(--wm-line) 44px)}
-.wm-bev{display:block;text-align:left;border:0;border-left:4px solid #1971c2;background:#e7f1fb;color:#123;border-radius:6px;padding:3px 6px;font-size:11.5px;line-height:1.25;cursor:pointer;overflow:hidden}
-.wm-bcday .wm-bev{position:absolute;min-height:38px;max-height:40px;z-index:2}.wm-bev:hover{background:#d0e4f7}.wm-bev.seen{border-left-color:#2b8a3e;background:#e6f4ea}.wm-bev.seen::after{content:" ✓";color:#2b8a3e;font-weight:700}
+.wm-bcday{position:relative;border-left:1px solid var(--wm-line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 71px,var(--wm-line) 71px,var(--wm-line) 72px)}
+.wm-bev{display:flex;gap:6px;align-items:flex-start;text-align:left;border:1px solid #a5c8ec;border-left:4px solid #1971c2;background:#e7f1fb;color:#123;border-radius:6px;padding:4px 6px;font-size:12.5px;line-height:1.25;cursor:pointer;overflow:hidden}
+.wm-bcday .wm-bev{position:absolute;min-height:64px;max-height:68px;z-index:2}
+.wm-bev img{width:52px;height:52px;object-fit:cover;border-radius:4px;flex:none;background:#fff}.wm-btx{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:4px;font:700 10px Inter,sans-serif;color:#1971c2;font-style:normal}
+.wm-bev:hover{box-shadow:0 2px 8px rgba(0,0,0,.2)}.wm-bev span{overflow:hidden}
+.wm-brev{background:#1971c2;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;white-space:nowrap}.wm-bgo{white-space:nowrap}.wm-bpact{flex-wrap:wrap}
+.wm-bpmnext{display:flex;justify-content:center;margin:18px 0 6px}.wm-bpmnext .wm-bgo{font-size:17px;padding:12px 28px}.wm-bev:hover{background:#d0e4f7}.wm-bev.seen{border-left-color:#2b8a3e;background:#e6f4ea}.wm-bev.seen::after{content:" ✓";color:#2b8a3e;font-weight:700}
 .wm-bev.cur{outline:2px solid #1971c2}.wm-bevall{width:100%}
 .wm-bfut{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 6px,transparent 6px 12px);z-index:1}
 .wm-bnow{position:absolute;left:0;right:0;border-top:2px solid #c92a2a;z-index:3}.wm-bnow span{position:absolute;left:4px;top:-20px;background:#c92a2a;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px}
@@ -4109,7 +4113,7 @@ const simM = id => { if (String(id).startsWith('__sb:')) { const [, lid, bi] = i
   return id === '__lab' || id === '__labpal' || id === '__labcamp' ? FL.labM(id === '__lab' ? '__labpal' : id) : simOf(id); };
 // ---------- briefing: a calendar of the products issued before the alert ----------
 function briefPage(M, ov, box, exit) {
-  const figs = [...ov.querySelectorAll('.fl-nwsc')], iso = M.isoDate || '2001-01-01', clk = M.clock || '13:00', H = 44;
+  const figs = [...ov.querySelectorAll('.fl-nwsc')], iso = M.isoDate || '2001-01-01', clk = M.clock || '13:00', H = 72;
   const P = (M.nws || []).map((n, i) => { const a = n.at || 'ref', p = { n, i, fig: figs[i] };
     if (a === 'ref') p.ref = true; else if (a.length === 10) { p.d = a; p.all = true; } else { p.d = a.slice(0, 10); p.m = +a.slice(11, 13) * 60 + +a.slice(14, 16); } return p; });
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -4120,21 +4124,22 @@ function briefPage(M, ov, box, exit) {
     while (t <= end) { days.push(t.toISOString().slice(0, 10)); t = new Date(t.getTime() + 864e5); } days = days.slice(-10); }
   const [ch, cm] = clk.split(':').map(Number), alertM = ch * 60 + cm;
   const short = t => esc(t.replace(/:\s*NWS.*$|,\s*NWS.*$/, '').slice(0, 70));
+  const thumb = p => p.n.kind === 'img' && typeof FLREAL !== 'undefined' && FLREAL[p.n.img] ? `<img src="${FLREAL[p.n.img]}" alt="">` : '<i class="wm-btx">TEXT</i>';
   const evHTML = d => { const ev = P.filter(p => p.d === d && !p.all).sort((a, b) => a.m - b.m), ends = [];
     ev.forEach(p => { let c = ends.findIndex(e => e <= p.m); if (c < 0) { c = ends.length; ends.push(0); } ends[c] = p.m + 60; p.col = c; });
     ev.forEach(p => { p.nc = Math.max(...ev.filter(q => Math.abs(q.m - p.m) < 60).map(q => q.col)) + 1; });
-    return ev.map(p => `<button class="wm-bev" data-p="${p.i}" style="top:${p.m / 60 * H}px;left:calc(${p.col / p.nc * 100}% + 2px);width:calc(${100 / p.nc}% - 4px)"><b>${hm(p.m)}</b> ${short(p.n.title)}</button>`).join('')
+    return ev.map(p => `<button class="wm-bev" data-p="${p.i}" style="top:${p.m / 60 * H}px;left:calc(${p.col / p.nc * 100}% + 2px);width:calc(${100 / p.nc}% - 4px)">${thumb(p)}<span><b>${hm(p.m)}</b> ${short(p.n.title)}</span></button>`).join('')
       + (d === iso ? `<div class="wm-bfut" style="top:${alertM / 60 * H}px"></div><div class="wm-bnow" style="top:${alertM / 60 * H}px"><span>Alert ${esc(clk)}</span></div>` : ''); };
   const sum = ov.querySelector('.fl-misbrief .fl-bt'), sumC = sum ? sum.cloneNode(true) : document.createElement('div'); sumC.querySelectorAll('.fl-nws').forEach(e => e.remove()); sumC.hidden = false;
   const refs = P.filter(p => p.ref);
   const bp = document.createElement('div'); bp.className = 'wm-bpage'; bp.setAttribute('role', 'dialog'); bp.setAttribute('aria-label', 'Scenario briefing');
-  bp.innerHTML = `<header class="wm-bph"><div><p class="wm-kicker">Briefing · before the alert</p><h1>${esc(M.title)}</h1><p class="wm-bpd">${esc(M.date || '')} · alert at <b>${esc(clk)}</b>. Open each product issued before the alert, then start.</p></div>
-    <div class="wm-bpact"><span class="wm-bprog" data-bprog></span><button class="wm-bgo" data-bgo disabled>Start scenario ›</button><button class="wm-link" data-bexit>Exit</button></div></header>
+  bp.innerHTML = `<header class="wm-bph"><div><p class="wm-kicker">Briefing · before the alert</p><h1>${esc(M.title)}</h1><p class="wm-bpd">${esc(M.date || '')} · alert at <b>${esc(clk)}</b>. Tap any box on the calendar to open that product full size, or press <b>Review products</b> to go through them in order.</p></div>
+    <div class="wm-bpact"><button class="wm-brev" data-brev>Review products ›</button><span class="wm-bprog" data-bprog></span><button class="wm-bgo" data-bgo disabled>Start scenario ›</button><button class="wm-link" data-bexit>Exit</button></div></header>
     <div class="wm-bpbody"><aside class="wm-bpsum"><b>Scenario</b></aside>
     <section class="wm-bcal" style="--nd:${days.length}"><div class="wm-bchead"><div></div>${days.map(d => `<div class="${d === iso ? 'today' : ''}">${lab(d)}</div>`).join('')}</div>
-      <div class="wm-bcall"><div class="wm-bcl">All day</div>${days.map(d => `<div>${P.filter(p => p.d === d && p.all).map(p => `<button class="wm-bev wm-bevall" data-p="${p.i}">${short(p.n.title)}</button>`).join('')}</div>`).join('')}</div>
+      <div class="wm-bcall"><div class="wm-bcl">All day</div>${days.map(d => `<div>${P.filter(p => p.d === d && p.all).map(p => `<button class="wm-bev wm-bevall" data-p="${p.i}">${thumb(p)}<span>${short(p.n.title)}</span></button>`).join('')}</div>`).join('')}</div>
       <div class="wm-bcscroll"><div class="wm-bcbody" style="height:${24 * H}px"><div class="wm-bchours">${Array.from({ length: 24 }, (_, h) => `<span style="top:${h * H}px">${h ? hm(h * 60).replace(':00', '') : ''}</span>`).join('')}</div>${days.map(d => `<div class="wm-bcday ${d === iso ? 'today' : ''}">${evHTML(d)}</div>`).join('')}</div></div>
-      ${refs.length ? `<div class="wm-bcref"><b>Reference</b> <span>not tied to a time</span> ${refs.map(p => `<button class="wm-bev wm-bevall" data-p="${p.i}">${short(p.n.title)}</button>`).join('')}</div>` : ''}</section>
+      ${refs.length ? `<div class="wm-bcref"><b>Reference</b> <span>not tied to a time</span> ${refs.map(p => `<button class="wm-bev wm-bevall" data-p="${p.i}">${thumb(p)}<span>${short(p.n.title)}</span></button>`).join('')}</div>` : ''}</section>
     </div><div class="wm-bpmodal" data-bview hidden role="dialog" aria-label="Product"></div>`;
   bp.querySelector('.wm-bpsum').appendChild(sumC);
   box.appendChild(bp);
@@ -4144,12 +4149,15 @@ function briefPage(M, ov, box, exit) {
   function openP(p) { seen.add(p.i); bp.querySelectorAll(`[data-p="${p.i}"]`).forEach(x => x.classList.add('seen')); upd();
     const k = order.indexOf(p), nx = order[k + 1], pv = order[k - 1];
     view.innerHTML = `<div class="wm-bpmbar"><button class="wm-link" data-pv ${pv ? '' : 'disabled'}>‹ Previous</button><span class="wm-bpwhen">${p.ref ? 'Reference' : `${lab(p.d)}${p.all ? '' : ' · ' + hm(p.m)}`} · ${k + 1} of ${order.length}</span><button class="wm-link" data-nx ${nx ? '' : 'disabled'}>Next ›</button><span class="sp"></span><button class="fl-rx" data-mx aria-label="Close">✕</button></div>
-      <div class="wm-bpmbody">${p.fig ? p.fig.outerHTML : `<b>${esc(p.n.title)}</b>`}</div><p class="wm-bpzoom">Tap the image to zoom in.</p>`;
+      <div class="wm-bpmbody">${p.fig ? p.fig.outerHTML : `<b>${esc(p.n.title)}</b>`}</div><p class="wm-bpzoom">Tap the image to zoom in.</p><div class="wm-bpmnext">${nx ? `<button class="wm-bgo" data-nx2>Next product ›</button>` : `<button class="wm-bgo" data-st2 ${seen.size < P.length ? 'disabled' : ''}>Start scenario ›</button>`}</div>`;
     view.hidden = false; view.scrollTop = 0;
     view.querySelector('[data-mx]').onclick = () => { view.hidden = true; };
-    if (pv) view.querySelector('[data-pv]').onclick = () => openP(pv); if (nx) view.querySelector('[data-nx]').onclick = () => openP(nx);
+    if (pv) view.querySelector('[data-pv]').onclick = () => openP(pv); if (nx) { view.querySelector('[data-nx]').onclick = () => openP(nx); view.querySelector('[data-nx2]').onclick = () => openP(nx); }
+    const st2 = view.querySelector('[data-st2]'); if (st2) st2.onclick = () => bp.remove();
     const im = view.querySelector('.wm-bpmbody img'); if (im) im.onclick = () => im.classList.toggle('zoom'); else view.querySelector('.wm-bpzoom').remove(); }
   bp.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openP(P[+b.dataset.p]));
+  bp.querySelector('[data-brev]').onclick = () => { const p = order.find(q => !seen.has(q.i)) || order[0]; if (p) openP(p); };
+  if (!P.length) bp.querySelector('[data-brev]').hidden = true;
   bp.addEventListener('keydown', e => { if (e.key === 'Escape') view.hidden = true; });
   const sc = bp.querySelector('.wm-bcscroll'), first = P.filter(p => p.m != null).map(p => p.m); sc.scrollTop = Math.max(0, (Math.min(alertM, ...(first.length ? first : [alertM])) / 60 - 1) * H);
   go.onclick = () => bp.remove(); bp.querySelector('[data-bexit]').onclick = () => { bp.remove(); exit(); };
