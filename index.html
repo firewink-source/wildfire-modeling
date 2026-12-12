@@ -4261,6 +4261,7 @@ const isReal = M => M.level === 'Real fire';
 function route() {
   if (!course) { course = allCourses()[0]; state = LS.get('studyhub:p:' + course.id, null); if (!state || !state.mc || !state.wr) state = { mc: {}, wr: {} }; view = { mode: 'home', topic: 'All', missed: false, i: 0 }; }
   const h = location.hash.slice(1);
+  if (h.startsWith('s-')) { const sid = h.slice(2); history.replaceState(null, '', location.pathname + location.search + '#map'); if (ROUTE.some(r => r.id === sid)) WM_PENDING = sid; return route(); }
   PAGE = h === 'map' ? 'map' : h === 'lessons' ? 'lessons' : h === 'about' ? 'about' : 'home';
   view = { ...view, mode: 'home' }; draw();
 }
