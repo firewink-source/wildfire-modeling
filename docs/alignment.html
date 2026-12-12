@@ -16,6 +16,11 @@
 <p>In a strong wind event the direction swings. The layer can be calculated for a <b>band</b> of directions, every 5°, and each cell keeps its <b>highest</b> value:</p>
 <p class="eq"><b>A_band = max over directions d in the band of A(d)</b></p>
 <p>Example: Palisades uses 20° to 70° (north-northeast to east-northeast), so a cell is marked if it lines up with <b>any</b> direction in the swing.</p>
+<h2>1b. Downslope windstorms (Santa Ana PDS)</h2>
+<p>In a Santa Ana the wind comes <b>down</b> the mountains. It pours down the lee slopes and is funnelled down canyons that run the same way it does. For PDS Santa Ana scenarios (Palisades, Eaton) the layer uses:</p>
+<p class="eq"><b>A = cos(aspect − t)² × max(slope ÷ 20°, canyon factor)</b></p>
+<p>The canyon factor is 0.65 to 1 in canyon bottoms (terrain position below −10 m). Water is excluded.</p>
+<p><b>Palisades:</b> wind from 20° to 70° marks the canyons draining south and southwest off Temescal Ridge into Palisades Highlands and toward Marquez Knolls.</p>
 <h2>2. Which wind the layer uses</h2>
 <p>The layer is only as good as its wind. A gusty station in the wrong place can paint the wrong slopes red, so the course chooses the wind in this order.</p>
 <ol><li><b>A direction set by a lesson step.</b> Some steps show alignment for one stated wind (for example, &quot;a south wind&quot;). The legend says so.</li><li><b>A representative weather station.</b> When you tap a station, the course checks whether it represents the fire. It is used only if <b>all</b> of these are true:<br>• it is within <b>5 miles</b> of the fire;<br>• it is within <b>1,000 ft of elevation</b> of the fire;<br>• it sits in the <b>same terrain position</b> as the fire (ridge or upper slope, mid-slope, or valley or canyon bottom);<br>• it is not flagged for an inversion, a marine layer or a sheltered site.</li></ol>
@@ -28,7 +33,7 @@
 <h2>3. When it recalculates</h2>
 <ul><li>When you turn the layer on.</li><li>When you <b>tap a weather station</b>: the course checks the station, recalculates, and shows the reason in the legend.</li><li>After each model <b>Run</b>.</li></ul>
 <h2>4. Palisades example (7 January 2025)</h2>
-<ul><li>The event was a <b>PDS</b> Santa Ana, so the dominant flow sets the layer: winds from <b>20° to 70°</b>, pushing the fire <b>west to southwest</b>.</li><li><b>Malibu Hills RAWS</b> and <b>Topanga RAWS</b> are each <b>more than 5 miles</b> from the origin, so neither replaces the dominant flow, even though both were reporting north-east winds.</li><li>Red marks the north- and north-east-facing slopes that this wind blows straight up: the walls the fire met each time it crossed a canyon.</li></ul>
+<ul><li>The event was a <b>PDS</b> Santa Ana, so the dominant flow sets the layer: winds from <b>20° to 70°</b>, pushing the fire <b>west to southwest</b>.</li><li><b>Malibu Hills RAWS</b> and <b>Topanga RAWS</b> are each <b>more than 5 miles</b> from the origin, so neither replaces the dominant flow, even though both were reporting north-east winds.</li><li>It is a downslope windstorm, so red marks the <b>canyons and lee slopes that run with the wind</b>: the canyons draining south and southwest into Palisades Highlands and toward Marquez Knolls.</li></ul>
 <h2>5. Limits</h2>
-<ul><li>Alignment is <b>terrain and wind direction only</b>. It does not include fuel, and it does not model channelling or mountain waves directly.</li><li>Wind speed changes how much alignment matters, not where it is.</li><li>It is calculated in the course from USGS terrain. It is not an outside data product.</li></ul>
+<ul><li>Alignment is <b>terrain and wind direction only</b>. It does not include fuel. Channelling is approximated from canyon position; mountain waves are not modelled directly.</li><li>Wind speed changes how much alignment matters, not where it is.</li><li>It is calculated in the course from USGS terrain. It is not an outside data product.</li></ul>
 <p style="color:#6c757d;font-size:13px;margin-top:30px">Wildfire Modeling course · source: <a href="alignment-methodology.md">alignment-methodology.md</a></p></body></html>

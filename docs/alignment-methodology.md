@@ -1,6 +1,6 @@
 # Alignment: methodology and calculations
 
-The **Alignment** layer marks where the wind blows **straight up a steep slope**. Those are the places where wind and slope add together and a fire can make its fastest uphill runs. This document explains how the course calculates the layer and how it picks the wind it uses.
+The **Alignment** layer marks where the wind blows **straight up a steep slope**. Those are the places where wind and slope add together and a fire can make its fastest uphill runs. In a **downslope windstorm** (a Santa Ana PDS event) it instead marks the lee slopes and canyons that run **with** the wind (section 1b). This document explains how the course calculates the layer and how it picks the wind it uses.
 
 ## 1. The calculation, cell by cell
 
@@ -46,6 +46,22 @@ In a strong wind event the direction swings. The layer can be calculated for a *
 
 Example: Palisades uses 20° to 70° (north-northeast to east-northeast), so a cell is marked if it lines up with **any** direction in the swing.
 
+## 1b. Downslope windstorms (Santa Ana PDS)
+
+In a Santa Ana the wind comes **down** the mountains. It pours down the lee slopes and is funnelled down canyons that run the same way it does. Fires run downhill with it, toward the homes at the canyon mouths. For scenarios marked as a PDS Santa Ana (Palisades, Eaton), the layer uses:
+
+| Step | Quantity | How |
+|---|---|---|
+| 1 | Downslope direction | aspect |
+| 2 | Direction match *m* | cos(aspect − *t*)², 0 if the cosine is negative |
+| 3 | Steepness factor *s* | slope ÷ 20°, capped at 1 |
+| 4 | Canyon factor *k* | canyon bottoms (terrain position below −10 m): 0.65 to 1 |
+| 5 | **Alignment A** | *m* × max(*s*, *k*) |
+
+Water is excluded. Squaring the direction match narrows it to about ±33° for "strong".
+
+**Palisades:** wind from 20° to 70° marks the canyons draining south and southwest off Temescal Ridge into Palisades Highlands and toward Marquez Knolls.
+
 ## 2. Which wind the layer uses
 
 The layer is only as good as its wind. A gusty station in the wrong place can paint the wrong slopes red, so the course chooses the wind in this order.
@@ -83,10 +99,10 @@ A ridge station and a fire in a canyon bottom feel different winds, even when th
 
 - The event was a **PDS** Santa Ana, so the dominant flow sets the layer: winds from **20° to 70°**, pushing the fire **west to southwest**.
 - **Malibu Hills RAWS** and **Topanga RAWS** are each **more than 5 miles** from the origin, so neither replaces the dominant flow, even though both were reporting north-east winds.
-- Red marks the north- and north-east-facing slopes that this wind blows straight up: the walls the fire met each time it crossed a canyon.
+- It is a downslope windstorm, so red marks the **canyons and lee slopes that run with the wind**: the canyons draining south and southwest into Palisades Highlands and toward Marquez Knolls.
 
 ## 5. Limits
 
-- Alignment is **terrain and wind direction only**. It does not include fuel, and it does not model channelling or mountain waves directly.
+- Alignment is **terrain and wind direction only**. It does not include fuel. Channelling is approximated from canyon position; mountain waves are not modelled directly.
 - Wind speed changes how much alignment matters, not where it is.
 - It is calculated in the course from USGS terrain. It is not an outside data product.
