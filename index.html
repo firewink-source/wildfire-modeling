@@ -450,7 +450,7 @@ body.wm-mapmode{overflow:hidden}
 .wm-bph h1{margin:2px 0 4px;font:700 24px "Source Serif 4",Georgia,serif}.wm-bpd{margin:0;color:var(--wm-mut)}
 .wm-bpact{display:flex;gap:12px;align-items:center}.wm-bprog{color:var(--wm-mut);font-size:13px}
 .wm-bgo{background:#c92a2a;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}.wm-bgo:disabled{background:#adb5bd;cursor:not-allowed}
-.wm-bpbody{flex:1;display:grid;grid-template-columns:230px minmax(0,1fr) 340px;gap:0;min-height:0}
+.wm-bpbody{flex:1;display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;min-height:0}
 .wm-bpsum{padding:14px 16px;border-right:1px solid var(--wm-line);overflow:auto;font-size:14px}.wm-bpsum ul{padding-left:18px;margin:6px 0}
 .wm-bcal{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto}
 .wm-bchead,.wm-bcall,.wm-bcbody{display:grid;grid-template-columns:52px repeat(var(--nd),minmax(96px,1fr))}
@@ -467,9 +467,18 @@ body.wm-mapmode{overflow:hidden}
 .wm-bfut{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 6px,transparent 6px 12px);z-index:1}
 .wm-bnow{position:absolute;left:0;right:0;border-top:2px solid #c92a2a;z-index:3}.wm-bnow span{position:absolute;left:4px;top:-20px;background:#c92a2a;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px}
 .wm-bcref{padding:8px 10px;border-top:1px solid var(--wm-line);display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.wm-bcref span{color:var(--wm-mut)}.wm-bcref .wm-bev{width:auto}
-.wm-bpview{border-left:1px solid var(--wm-line);padding:14px 16px;overflow:auto}.wm-bpempty{color:var(--wm-mut)}.wm-bpwhen{margin:0 0 6px;font-weight:700;color:#c92a2a;font-size:13px}
-.wm-bpview figure{margin:0}.wm-bpview img{max-width:100%;border-radius:6px}.wm-bpview pre{white-space:pre-wrap;font-size:12px;background:var(--wm-alt);padding:10px;border-radius:6px}.wm-bpview figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
-@media (max-width:1100px){.wm-bpbody{display:block}.wm-bpsum{border:0;border-bottom:1px solid var(--wm-line)}.wm-bpview{border:0;border-top:1px solid var(--wm-line)}.wm-bcscroll{max-height:60vh}}
+.wm-bpmodal{position:absolute;inset:12px;z-index:10;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:auto;padding:0 22px 22px}
+.wm-bpmbar{position:sticky;top:0;background:#fff;display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--wm-line);z-index:2}.wm-bpmbar .sp{flex:1}.wm-bpmbar .wm-link:disabled{opacity:.35}
+.wm-bpwhen{font-weight:700;color:#c92a2a;font-size:14px}
+.wm-bpmbody figure{margin:14px auto 0;max-width:1200px}.wm-bpmbody figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:10px;font-size:17px}
+.wm-bpmbody img{display:block;width:100%;max-height:calc(100vh - 230px);object-fit:contain;border-radius:8px;cursor:zoom-in;background:#f1f3f5}
+.wm-bpmbody img.zoom{max-height:none;width:auto;max-width:none;cursor:zoom-out}.wm-bpmbody figure:has(img.zoom){max-width:none;overflow:auto}
+.wm-bpmbody p{font-size:16px;max-width:900px}.wm-bpmbody pre{max-height:none!important;overflow:visible;white-space:pre-wrap;font-size:15px;line-height:1.5;background:var(--wm-alt);padding:14px;border-radius:8px;max-width:1000px}
+.wm-bpzoom{color:var(--wm-mut);font-size:13px;text-align:center}
+.wm-bpsum .fl-cond table,.wm-bpsum .fl-cond tbody{display:block}.wm-bpsum .fl-cond tr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:4px;padding:6px 8px;margin-bottom:4px}
+.wm-bpsum .fl-cond th,.wm-bpsum .fl-cond td{display:block;border:0!important;background:none!important;padding:0!important;text-align:left!important;white-space:normal!important}
+.wm-bpsum .fl-cond th{font-weight:700}.wm-bpsum .fl-cond td:last-child{grid-column:2;grid-row:1}.wm-bpsum .fl-cond td:nth-child(2){grid-column:1/-1}
+@media (max-width:900px){.wm-bpbody{display:block}.wm-bpsum{border:0;border-bottom:1px solid var(--wm-line)}.wm-bcscroll{max-height:60vh}.wm-bpmodal{inset:0;border-radius:0;padding:0 12px 16px;position:fixed}}
 .wm-mission .fl-radio.wm-rpop{position:absolute;left:84px;top:76px;width:min(440px,calc(100% - 100px));max-height:calc(100% - 180px);overflow:auto;pointer-events:auto;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.3);z-index:5;margin:0}
 .wm-mission .fl-radio.wm-rpop .fl-log{max-height:none}
 @media (max-width:640px){.wm-mission .fl-radio.wm-rpop{left:8px;right:8px;width:auto;top:auto;bottom:8px;max-height:50%}}
@@ -4126,14 +4135,22 @@ function briefPage(M, ov, box, exit) {
       <div class="wm-bcall"><div class="wm-bcl">All day</div>${days.map(d => `<div>${P.filter(p => p.d === d && p.all).map(p => `<button class="wm-bev wm-bevall" data-p="${p.i}">${short(p.n.title)}</button>`).join('')}</div>`).join('')}</div>
       <div class="wm-bcscroll"><div class="wm-bcbody" style="height:${24 * H}px"><div class="wm-bchours">${Array.from({ length: 24 }, (_, h) => `<span style="top:${h * H}px">${h ? hm(h * 60).replace(':00', '') : ''}</span>`).join('')}</div>${days.map(d => `<div class="wm-bcday ${d === iso ? 'today' : ''}">${evHTML(d)}</div>`).join('')}</div></div>
       ${refs.length ? `<div class="wm-bcref"><b>Reference</b> <span>not tied to a time</span> ${refs.map(p => `<button class="wm-bev wm-bevall" data-p="${p.i}">${short(p.n.title)}</button>`).join('')}</div>` : ''}</section>
-    <section class="wm-bpview" data-bview><p class="wm-bpempty">Tap a product on the calendar to read it.</p></section></div>`;
+    </div><div class="wm-bpmodal" data-bview hidden role="dialog" aria-label="Product"></div>`;
   bp.querySelector('.wm-bpsum').appendChild(sumC);
   box.appendChild(bp);
   const seen = new Set(), go = bp.querySelector('[data-bgo]'), prog = bp.querySelector('[data-bprog]'), view = bp.querySelector('[data-bview]');
   const upd = () => { prog.textContent = P.length ? `${seen.size} of ${P.length} products reviewed` : 'No products for this scenario'; go.disabled = seen.size < P.length; };
-  bp.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = P[+b.dataset.p]; seen.add(p.i); bp.querySelectorAll(`[data-p="${p.i}"]`).forEach(x => x.classList.add('seen')); bp.querySelectorAll('.wm-bev.cur').forEach(x => x.classList.remove('cur')); b.classList.add('cur');
-    view.innerHTML = `<p class="wm-bpwhen">${p.ref ? 'Reference' : `${lab(p.d)}${p.all ? '' : ' · ' + hm(p.m)}`}</p>` + (p.fig ? p.fig.outerHTML : `<b>${esc(p.n.title)}</b>`); upd();
-    if (window.innerWidth < 1100) view.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const order = P.slice().sort((a, b) => (a.ref ? 1 : 0) - (b.ref ? 1 : 0) || (a.d || '').localeCompare(b.d || '') || (a.all ? -1 : a.m) - (b.all ? -1 : b.m));
+  function openP(p) { seen.add(p.i); bp.querySelectorAll(`[data-p="${p.i}"]`).forEach(x => x.classList.add('seen')); upd();
+    const k = order.indexOf(p), nx = order[k + 1], pv = order[k - 1];
+    view.innerHTML = `<div class="wm-bpmbar"><button class="wm-link" data-pv ${pv ? '' : 'disabled'}>‹ Previous</button><span class="wm-bpwhen">${p.ref ? 'Reference' : `${lab(p.d)}${p.all ? '' : ' · ' + hm(p.m)}`} · ${k + 1} of ${order.length}</span><button class="wm-link" data-nx ${nx ? '' : 'disabled'}>Next ›</button><span class="sp"></span><button class="fl-rx" data-mx aria-label="Close">✕</button></div>
+      <div class="wm-bpmbody">${p.fig ? p.fig.outerHTML : `<b>${esc(p.n.title)}</b>`}</div><p class="wm-bpzoom">Tap the image to zoom in.</p>`;
+    view.hidden = false; view.scrollTop = 0;
+    view.querySelector('[data-mx]').onclick = () => { view.hidden = true; };
+    if (pv) view.querySelector('[data-pv]').onclick = () => openP(pv); if (nx) view.querySelector('[data-nx]').onclick = () => openP(nx);
+    const im = view.querySelector('.wm-bpmbody img'); if (im) im.onclick = () => im.classList.toggle('zoom'); else view.querySelector('.wm-bpzoom').remove(); }
+  bp.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openP(P[+b.dataset.p]));
+  bp.addEventListener('keydown', e => { if (e.key === 'Escape') view.hidden = true; });
   const sc = bp.querySelector('.wm-bcscroll'), first = P.filter(p => p.m != null).map(p => p.m); sc.scrollTop = Math.max(0, (Math.min(alertM, ...(first.length ? first : [alertM])) / 60 - 1) * H);
   go.onclick = () => bp.remove(); bp.querySelector('[data-bexit]').onclick = () => { bp.remove(); exit(); };
   upd();
