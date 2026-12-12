@@ -4059,8 +4059,8 @@ function missionView(host, M) {
       const Wd = cv.clientWidth, Hd = cv.clientHeight, dpr = DPR(); if (cv.width !== Math.round(Wd * dpr)) { cv.width = Wd * dpr; cv.height = Hd * dpr; } g.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (play && now - t0 > 5200) setStep(step + 1);
       const tsec = now / 1000, dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-      // camera: upwind of the fire, looking downwind, swinging gently
-      const yaw = (wTo + 18 * Math.sin(tsec * 0.25)) * D2R, dist = Math.max(W0, H0) * 0.62, cx0 = fp[0] - Math.sin(yaw) * dist * 0.8, cy0 = fp[1] - Math.cos(yaw) * dist * 0.8, cz0 = (emax - emin) * VX + dist * 0.5;
+      // camera: south of the fire looking north (map orientation), swinging gently, so a north-east wind comes toward the viewer
+      const yaw = (12 * Math.sin(tsec * 0.25)) * D2R, dist = Math.max(W0, H0) * 0.62, cx0 = fp[0] - Math.sin(yaw) * dist * 0.8, cy0 = fp[1] - Math.cos(yaw) * dist * 0.8, cz0 = (emax - emin) * VX + dist * 0.5;
       const fx = Math.sin(yaw), fy = Math.cos(yaw), pitch = 0.52, F = Wd * 0.95;
       const proj = (x, y, z) => { const dx = x - cx0, dy = y - cy0, dz = (z - emin) * VX - cz0; const right = dx * fy - dy * fx, fwd = dx * fx + dy * fy; const zc = fwd * Math.cos(pitch) - dz * Math.sin(pitch), yc = fwd * Math.sin(pitch) + dz * Math.cos(pitch); if (zc < 10) return null; return [Wd / 2 + right / zc * F, Hd * 0.42 - yc / zc * F, zc]; };
       const sky = g.createLinearGradient(0, 0, 0, Hd); sky.addColorStop(0, '#cfe3f5'); sky.addColorStop(1, '#eef4f9'); g.fillStyle = sky; g.fillRect(0, 0, Wd, Hd);
@@ -4078,10 +4078,14 @@ function missionView(host, M) {
       const zAt = (x, y) => elevAt(clamp(x, 0, W0 - 1), clamp(y, 0, H0 - 1));
       // wind: particles drifting downwind above the ground
       const ux = Math.sin(wTo * D2R), uy = Math.cos(wTo * D2R);
-      for (const p0 of parts) { p0.x += ux * 900 * dt; p0.y += uy * 900 * dt; if (p0.x < 0 || p0.x > W0 || p0.y < 0 || p0.y > H0) { p0.x = Math.random() * W0; p0.y = Math.random() * H0; }
-        const z = zAt(p0.x, p0.y) + 250, a = proj(p0.x, p0.y, z), b3 = proj(p0.x + ux * 350, p0.y + uy * 350, z); if (!a || !b3) continue;
-        g.strokeStyle = step === 0 ? 'rgba(25,113,194,.95)' : 'rgba(25,113,194,.45)'; g.lineWidth = step === 0 ? 2.4 : 1.4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b3[0], b3[1]); g.stroke();
-        const an = Math.atan2(b3[1] - a[1], b3[0] - a[0]); g.beginPath(); g.moveTo(b3[0], b3[1]); g.lineTo(b3[0] - 7 * Math.cos(an - 0.5), b3[1] - 7 * Math.sin(an - 0.5)); g.lineTo(b3[0] - 7 * Math.cos(an + 0.5), b3[1] - 7 * Math.sin(an + 0.5)); g.closePath(); g.fillStyle = g.strokeStyle; g.fill(); }
+      for (const p0 of parts) { p0.x += ux * 1100 * dt; p0.y += uy * 1100 * dt; if (p0.x < 0 || p0.x > W0 || p0.y < 0 || p0.y > H0) { p0.x = Math.random() * W0; p0.y = Math.random() * H0; }
+        const z = zAt(p0.x, p0.y) + 250, a = proj(p0.x, p0.y, z), b3 = proj(p0.x + ux * 500, p0.y + uy * 500, z); if (!a || !b3) continue;
+        g.strokeStyle = step === 0 ? 'rgba(25,113,194,.95)' : 'rgba(25,113,194,.45)'; g.lineWidth = step === 0 ? 3 : 1.6; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b3[0], b3[1]); g.stroke();
+        const an = Math.atan2(b3[1] - a[1], b3[0] - a[0]); g.beginPath(); g.moveTo(b3[0], b3[1]); g.lineTo(b3[0] - 10 * Math.cos(an - 0.5), b3[1] - 10 * Math.sin(an - 0.5)); g.lineTo(b3[0] - 10 * Math.cos(an + 0.5), b3[1] - 10 * Math.sin(an + 0.5)); g.closePath(); g.fillStyle = g.strokeStyle; g.fill(); }
+      if (step === 0 || step === 3) { const n = 24, pts = []; for (let k = 0; k <= n; k++) { const f = -3200 + 4400 * k / n, x = fp[0] + ux * f, y = fp[1] + uy * f, q = proj(x, y, zAt(x, y) + 350); if (q) pts.push(q); }
+        if (pts.length > 2) { g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 13; g.beginPath(); pts.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); g.strokeStyle = '#1971c2'; g.lineWidth = 7; g.stroke();
+          const e1 = pts[pts.length - 1], e0 = pts[pts.length - 3], an = Math.atan2(e1[1] - e0[1], e1[0] - e0[0]); g.fillStyle = '#1971c2'; g.beginPath(); g.moveTo(e1[0] + 10 * Math.cos(an), e1[1] + 10 * Math.sin(an)); g.lineTo(e1[0] - 22 * Math.cos(an - 0.55), e1[1] - 22 * Math.sin(an - 0.55)); g.lineTo(e1[0] - 22 * Math.cos(an + 0.55), e1[1] - 22 * Math.sin(an + 0.55)); g.closePath(); g.fill();
+          const s0 = pts[0]; g.font = '700 13px Inter, sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#fff'; g.strokeText(`Wind from ${compass(wFrom)}`, s0[0], s0[1] - 12); g.fillStyle = '#1971c2'; g.fillText(`Wind from ${compass(wFrom)}`, s0[0], s0[1] - 12); g.lineCap = 'butt'; } }
       g.font = '700 14px Inter, sans-serif'; g.textAlign = 'left'; g.lineWidth = 4; g.strokeStyle = '#fff'; const wl = `Wind from ${compass(wFrom)} (${String(Math.round(wFrom)).padStart(3, '0')}°), blowing toward ${compass(wTo)}`; g.strokeText(wl, 14, 24); g.fillStyle = '#1971c2'; g.fillText(wl, 14, 24);
       // towns
       g.font = '700 13px Inter, sans-serif'; g.textAlign = 'center';
@@ -4093,7 +4097,7 @@ function missionView(host, M) {
         if (a && top) { g.strokeStyle = '#1b1b1b'; g.lineWidth = 3; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(top[0], top[1]); g.stroke(); g.fillStyle = '#e8590c'; g.beginPath(); g.arc(top[0], top[1], 11 + 2 * Math.sin(tsec * 4), 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke(); g.font = '700 13px Inter, sans-serif'; g.lineWidth = 4; g.strokeText('Fire start (your pin)', top[0], top[1] - 18); g.fillStyle = '#1b1b1b'; g.fillText('Fire start (your pin)', top[0], top[1] - 18); } }
       // compass
       const cxx = Wd - 46, cyy = 50; g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.arc(cxx, cyy, 26, 0, 7); g.fill(); const nA = -yaw; g.strokeStyle = '#c92a2a'; g.lineWidth = 3; g.beginPath(); g.moveTo(cxx, cyy); g.lineTo(cxx + 18 * Math.sin(nA), cyy - 18 * Math.cos(nA)); g.stroke(); g.fillStyle = '#1b1b1b'; g.font = '700 11px Inter, sans-serif'; g.fillText('N', cxx + 24 * Math.sin(nA), cyy - 24 * Math.cos(nA) + 4);
-      g.fillStyle = 'rgba(0,0,0,.55)'; g.font = '11px Inter, sans-serif'; g.textAlign = 'left'; g.fillText(`Looking downwind. Heights exaggerated ${VX}×. USGS terrain.`, 10, Hd - 10);
+      g.fillStyle = 'rgba(0,0,0,.55)'; g.font = '11px Inter, sans-serif'; g.textAlign = 'left'; g.fillText(`Looking north, like the map. Heights exaggerated ${VX}×. USGS terrain.`, 10, Hd - 10);
       raf = requestAnimationFrame(frame); }
     setStep(0); raf = requestAnimationFrame(frame); }
   alBtn.onclick = () => { if (mv.st.showAlign) { mv.st.showAlign = false; alBtn.classList.remove('on'); alc(); legend(); mv.draw(); } else showAlign(); };
