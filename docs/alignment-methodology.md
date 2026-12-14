@@ -44,7 +44,7 @@ In a strong wind event the direction swings. The layer can be calculated for a *
 
 **A_band = max over directions d in the band of A(d)**
 
-Example: Palisades uses 20° to 70° (north-northeast to east-northeast), so a cell is marked if it lines up with **any** direction in the swing.
+Example: Palisades uses 45° to 90° (northeast to east), so a cell is marked if it lines up with **any** direction in the swing.
 
 ## 1b. Downslope windstorms (Santa Ana PDS)
 
@@ -60,7 +60,7 @@ In a Santa Ana the wind comes **down** the mountains. It pours down the lee slop
 
 Water is excluded. Squaring the direction match narrows it to about ±33° for "strong".
 
-**Palisades:** wind from 20° to 70° marks the canyons draining south and southwest off Temescal Ridge into Palisades Highlands and toward Marquez Knolls.
+**Palisades:** wind from 45° to 90° marks the canyons draining southwest and west off Temescal Ridge into Palisades Highlands and toward Marquez Knolls.
 
 ## 2. Which wind the layer uses
 
@@ -74,7 +74,7 @@ The layer is only as good as its wind. A gusty station in the wrong place can pa
    - it is not flagged for an inversion, a marine layer or a sheltered site.
 
    A representative station's wind is used. In a strong or PDS event it is used as a ±10° band.
-3. **The dominant flow, in strong or PDS events.** If the event is a **Particularly Dangerous Situation**, or sustained winds reach **30 mph or more**, a single station's reading is not trusted over the regional flow. The layer uses the scenario's dominant wind band (for Palisades, 20° to 70°; for Eaton, 330° to 30°). If the scenario has no band, it uses the wind in the weather inputs ±15°.
+3. **The dominant flow, in strong or PDS events.** If the event is a **Particularly Dangerous Situation**, or sustained winds reach **30 mph or more**, a single station's reading is not trusted over the regional flow. The layer uses the scenario's dominant wind band (for Palisades, 45° to 90°; for Eaton, 330° to 30°). If the scenario has no band, it uses the wind in the weather inputs ±15°.
 4. **Otherwise, the wind in your weather inputs.** If a station you tapped is not representative, the legend says why, so you can weigh it against other evidence.
 
 ### Terrain position
@@ -97,7 +97,7 @@ A ridge station and a fire in a canyon bottom feel different winds, even when th
 
 ## 4. Palisades example (7 January 2025)
 
-- The event was a **PDS** Santa Ana, so the dominant flow sets the layer: winds from **20° to 70°**, pushing the fire **west to southwest**.
+- The event was a **PDS** Santa Ana, so the dominant flow sets the layer: winds from **45° to 90°**, pushing the fire **southwest to west**.
 - **Malibu Hills RAWS** and **Topanga RAWS** are each **more than 5 miles** from the origin, so neither replaces the dominant flow, even though both were reporting north-east winds.
 - It is a downslope windstorm, so red marks the **canyons and lee slopes that run with the wind**: the canyons draining south and southwest into Palisades Highlands and toward Marquez Knolls.
 
