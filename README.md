@@ -64,6 +64,7 @@ It is written for people learning to analyze fire behavior: reading the first re
 | Eaton | Real fire | 7 Jan 2025, Altadena. Santa Ana gusts to 85 mph ground the aircraft; ember cast; station wind direction vs the fire. Real LA County Fire Dispatch and V-3 radio. |
 | Palisades Fire: in alignment | 7 Jan 2025 | Wind, slope and canyon alignment |
 | Cinder Complex: lightning in the Owens Valley (5-4 Fire) | 24 Jul 2026 | A lightning bust: five starts at once, aircraft grounded by the storm, storm outflow; the actual Inyo County radio (Broadcastify feed 20029) |
+| Cinder Complex 2: the 5-3 Fire runs to Highway 395 | 24 Jul 2026 | No size-up for an hour, ALERTCalifornia and GBUAPCD cameras under a storm, a canyon wind that turns the fire east into Highway 395 |
 
 ### Practice scenarios (fictional)
 Pin it, forecast it, run it · Crown fire below Pine Flat · PDS red flag: Sulphur Canyon · Alignment in the North Fork · The night that would not lie down (nocturnal drying) · Diablo winds after dark · Sundowner at dusk
