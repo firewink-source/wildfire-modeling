@@ -49,7 +49,7 @@ It is written for people learning to analyze fire behavior: reading the first re
 21. Nights that do not recover: nocturnal drying
 
 ### Part 4: Thunderstorms and the Eastern Sierra
-22. Thunderstorms and fire: the Owens Valley lightning, 24 July 2026 (storm radar and lightning time-lapse, outflow winds, the lightning plan)
+22. Thunderstorms and fire: the Owens Valley lightning, 24 July 2026 (storm radar and lightning time-lapse, outflow winds, the Rock Fire wind shift on 20 July, the lightning plan)
 23. Modeling the rural Eastern Sierra: why Inyo County is hard (stations, radio, aircraft, first responders)
 
 ### Real-fire scenarios
