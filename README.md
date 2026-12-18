@@ -53,7 +53,7 @@ It is written for people learning to analyze fire behavior: reading the first re
 23. Modeling the rural Eastern Sierra: why Inyo County is hard (stations, radio, aircraft, first responders)
 
 ### Part 5: Fire sieges
-24. The October 2017 fire siege: when there is nothing left to send (hour-by-hour siege map, resource drawdown, two fuel maps, fire history)
+24. The October 2017 fire siege: when there is nothing left to send (hour-by-hour siege map, the historic downslope windstorm, red flag wording before and after PDS, resource drawdown, two fuel maps, fire history)
 
 ### Real-fire scenarios
 | Scenario | Date | Focus |
