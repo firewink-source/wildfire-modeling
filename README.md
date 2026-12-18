@@ -111,6 +111,8 @@ Smoke north of Owl Ridge · Cameras looking at each other · Two smokes in a San
 | adsb.lol | Archived ADS-B aircraft positions | Open data (ODbL) |
 | NWS Bay Area and NWS Sacramento posts on X and Facebook; NOAA CPC and SPC outlook archives | Tubbs Fire briefing graphics, 2 to 8 Oct 2017 | U.S. government graphics, each linked to its post or archive page |
 | Iowa Environmental Mesonet | Archived NWS text products, airport and RAWS observations (Tubbs Fire) | Public archive, cited where used |
+| van Wagtendonk and Cayan 2008 (Fire Ecology 4:34); USFS ECOMAP sections; CAL FIRE perimeters 1985 to 2025 | Lightning map. Regions are the nine California fire bioregions; acres and shares are our own count, with each perimeter scaled to its recorded acres | Cited in the map |
+| Van de Water and Safford 2011 (Fire Ecology 7:26); LANDFIRE 2016 Biophysical Settings; CAL FIRE perimeters 1985 to 2025 | Fire regime map. "Pace now" is our own estimate: area x 41 years / acres burned | Cited in the map |
 | CAL FIRE FRAP | Historic fire perimeters (1964 Hanly Fire, October 2017 fires) | Public, cited where used |
 | NWCG | Fire behavior and fire weather references | Cited where used |
 | Published research and other references | Lesson background | Cited in each lesson's sources |
