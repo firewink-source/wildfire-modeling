@@ -109,7 +109,7 @@ Smoke north of Owl Ridge · Cameras looking at each other · Two smokes in a San
 | NIFC (WFIGS, IRWIN incident records) | Fire perimeters and incident points of origin | Public domain (U.S. government) |
 | NOAA GOES-18 Geostationary Lightning Mapper; NWS radar (Iowa Environmental Mesonet archive) | Lightning and storm time-lapse | Public domain (U.S. government) |
 | adsb.lol | Archived ADS-B aircraft positions | Open data (ODbL) |
-| NWS Bay Area and NWS Sacramento posts on X; NOAA CPC and SPC outlook archives | Tubbs Fire briefing graphics, 2 to 8 Oct 2017 | U.S. government graphics, each linked to its post or archive page |
+| NWS Bay Area and NWS Sacramento posts on X and Facebook; NOAA CPC and SPC outlook archives | Tubbs Fire briefing graphics, 2 to 8 Oct 2017 | U.S. government graphics, each linked to its post or archive page |
 | Iowa Environmental Mesonet | Archived NWS text products, airport and RAWS observations (Tubbs Fire) | Public archive, cited where used |
 | CAL FIRE FRAP | Historic fire perimeters (1964 Hanly Fire, October 2017 fires) | Public, cited where used |
 | NWCG | Fire behavior and fire weather references | Cited where used |
