@@ -52,6 +52,9 @@ It is written for people learning to analyze fire behavior: reading the first re
 22. Thunderstorms and fire: the Owens Valley lightning, 24 July 2026 (storm radar and lightning time-lapse, outflow winds, the Rock Fire wind shift on 20 July, the lightning plan)
 23. Modeling the rural Eastern Sierra: why Inyo County is hard (stations, radio, aircraft, first responders)
 
+### Part 5: Fire sieges
+24. The October 2017 fire siege: when there is nothing left to send (hour-by-hour siege map, resource drawdown, two fuel maps, fire history)
+
 ### Real-fire scenarios
 | Scenario | Date | Focus |
 |---|---|---|
@@ -64,6 +67,7 @@ It is written for people learning to analyze fire behavior: reading the first re
 | Eaton | Real fire | 7 Jan 2025, Altadena. Santa Ana gusts to 85 mph ground the aircraft; ember cast; station wind direction vs the fire. Real LA County Fire Dispatch and V-3 radio. |
 | Palisades Fire: in alignment | 7 Jan 2025 | Wind, slope and canyon alignment |
 | Cinder Complex: lightning in the Owens Valley (5-4 and 5-3 Fires) | 24 Jul 2026 | A lightning bust: five starts at once, aircraft grounded by the storm; model 5-4 in the flats, then 5-3 as a canyon wind turns it into Highway 395, each scored on its own origin; the actual Inyo County radio (Broadcastify feed 20029) |
+| Tubbs Fire: the night there was nothing left to send | 8 Oct 2017 | The October 2017 siege: ridge vs valley stations, no suppression, arrival times when priority shifts to life safety, a city mapped as non-burnable; original CAL FIRE dispatch audio |
 
 ### Practice scenarios (fictional)
 Pin it, forecast it, run it · Crown fire below Pine Flat · PDS red flag: Sulphur Canyon · Alignment in the North Fork · The night that would not lie down (nocturnal drying) · Diablo winds after dark · Sundowner at dusk
@@ -81,7 +85,7 @@ Smoke north of Owl Ridge · Cameras looking at each other · Two smokes in a San
 - **Weather stations:** tap a station to load its reading; some include an hourly record.
 - **Cameras:** real ALERTCalifornia frames (real fires) or rendered views (practice), with bearings and viewsheds for triangulation.
 - **Forecast products:** NWS, SPC and Predictive Services products issued for each fire.
-- **Incident feed and radio:** timed alerts from Watch Duty (real fires) and radio traffic. Lines marked **REC** are actual fireground radio recordings (Palisades Fire, 7 Jan 2025; Bike Fire, 11 Oct 2026; Bain Fire, 19 May 2026; Cinder Complex, 24 Jul 2026; Camp Fire first report, 8 Nov 2018; Tubbs Fire initial dispatch, 8 Oct 2017), trimmed from public scanner recordings, with our own transcripts. Where no recording exists, lines are voiced by a neural text-to-speech voice (Kokoro) mixed into radio sound cut from the Camp Fire recording (paging tones, key-up static, carrier noise, 110.9 Hz PL tone, squelch tail). Reconstructed lines in scenarios that have real recordings (Palisades) stay text only.
+- **Incident feed and radio:** timed alerts from Watch Duty (real fires) and radio traffic. Lines marked **REC** are actual fireground radio recordings (Palisades Fire, 7 Jan 2025; Bike Fire, 11 Oct 2026; Bain Fire, 19 May 2026; Cinder Complex, 24 Jul 2026; Camp Fire first report, 8 Nov 2018; Tubbs Fire, 8 Oct 2017, from a CAL FIRE video posted by the California Fire Science Consortium), trimmed from public scanner recordings, with our own transcripts. Where no recording exists, lines are voiced by a neural text-to-speech voice (Kokoro) mixed into radio sound cut from the Camp Fire recording (paging tones, key-up static, carrier noise, 110.9 Hz PL tone, squelch tail). Reconstructed lines in scenarios that have real recordings (Palisades) stay text only.
 - **Layers:** satellite imagery, topographic and line layers, fuels, red flag areas, real mapped perimeters.
 - **Interactive explainers:** pressure-pattern wind animation, foehn wind map, Santa Ana alignment, tropical remnant passage, Rachel at the Bike Fire, and "Read the night" station-trace exercise.
 
@@ -105,6 +109,8 @@ Smoke north of Owl Ridge · Cameras looking at each other · Two smokes in a San
 | NIFC (WFIGS, IRWIN incident records) | Fire perimeters and incident points of origin | Public domain (U.S. government) |
 | NOAA GOES-18 Geostationary Lightning Mapper; NWS radar (Iowa Environmental Mesonet archive) | Lightning and storm time-lapse | Public domain (U.S. government) |
 | adsb.lol | Archived ADS-B aircraft positions | Open data (ODbL) |
+| Iowa Environmental Mesonet | Archived NWS text products, airport and RAWS observations (Tubbs Fire) | Public archive, cited where used |
+| CAL FIRE FRAP | Historic fire perimeters (1964 Hanly Fire, October 2017 fires) | Public, cited where used |
 | NWCG | Fire behavior and fire weather references | Cited where used |
 | Published research and other references | Lesson background | Cited in each lesson's sources |
 
